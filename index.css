@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+body {
+    font-family: 'Anton', sans-serif;
+    background: #000;
+    color: #f44336;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+    position: relative; /* Для позиціонування псевдоелементів */
+    overflow: hidden; /* Щоб градієнти не виходили за межі */
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(244, 67, 54, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 90% 60%, rgba(244, 67, 54, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+
+body::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(244, 67, 54, 0.3), transparent);
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    background: linear-gradient(270deg, rgba(244, 67, 54, 0.3), transparent);
+    z-index: -1;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.container-start{
+    background: #111;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
+    max-width: 420px;
+    width: 100%;
+    gap: 20px;
+    border: 2px solid #b71c1c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.start-btn {
+    display: block;   
+    padding: 12px 30px;     
+    min-width: auto;         
+    width: auto;          
+    max-width: 250px;        
+    font-size: 20px;
+    font-weight: 700;
+    background: #b71c1c;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #f44336;
+    transition: 0.3s ease;
+    text-transform: uppercase;
+    text-align: center;
+    user-select: none;
+    position: static;
+    margin: 0 auto;
+}
+
+.start-btn:hover {
+    background: #d32f2f;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff5722;
+}
+
+
+.container.main {
+    display: none;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.question {
+    font-size: 50px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: #f44336;
+    text-shadow: 2px 2px 4px #00000099;
+}
+
+.ans-row {
+    display: flex;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+.answer {
+    width: calc(100% - 0px);
+    height: 65px;
+    border: 2px solid #f44336;
+    border-radius: 0;
+    margin: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #f44336;
+    font-weight: 600;
+    font-size: 20px;
+    background: transparent;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.answer:hover {
+    background: #d32f2f;
+    color: white;
+    transform: scale(1.1);
+}
+
+
+.container_h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #ff8a80;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.question-container {
+    margin-bottom: 20px;
+}
+
+.question-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+    border-radius: 5px;
+    margin-top: 15px;
+    border: 2px solid #f44336;
+}
+
+@keyframes glow {
+    0% { opacity: 0.2; }
+    50% { opacity: 0.5; }
+    100% { opacity: 0.2; }
+}
+body::before, body::after {
+    animation: glow 3s infinite;
+}
+
+start-btn {
+    display: block;   
+    padding: 12px 30px;     
+    min-width: auto;         
+    width: auto;          
+    max-width: 250px;        
+    font-size: 20px;
+    font-weight: 700;
+    background: #b71c1c;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(183,28,28,0.35);
+    transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms ease, background-color 220ms ease;
+    text-transform: uppercase;
+    text-align: center;
+    user-select: none;
+    position: static;
+    margin: 0 auto;
+    transform-origin: center;
+    will-change: transform;
+    border: none;
+}
+  
+.start-btn:hover {
+    background: #d32f2f;
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 14px 30px rgba(211,47,47,0.35);
+}
+
+.start-btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.start-btn:focus {
+    outline: 3px solid rgba(244,67,54,0.18);
+    outline-offset: 3px;
+}
+
+/* answers/buttons */
+.answer {
+    width: calc(100% - 0px);
+    height: 65px;
+    border: 2px solid #f44336;
+    border-radius: 6px;
+    margin: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #f44336;
+    font-weight: 600;
+    font-size: 20px;
+    background: transparent;
+    transition: transform 180ms cubic-bezier(.2,.9,.3,1), background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    user-select: none;
+    transform-origin: center;
+    will-change: transform;
+}
+
+.answer:hover {
+    background: #d32f2f;
+    color: white;
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 10px 24px rgba(244,67,54,0.18);
+}
+
+.answer:active {
+    transform: scale(0.99);
+    box-shadow: none;
+}
+
+.answer:focus {
+    outline: 3px solid rgba(244,67,54,0.12);
+    outline-offset: 3px;
+}
+existing code
+.start-btn {
+    display: block;   
+    padding: 12px 30px;     
+    min-width: auto;         
+    width: auto;          
+    max-width: 250px;        
+    font-size: 20px;
+    font-weight: 700;
+    background: #b71c1c;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #f44336;
+    transition: 0.3s ease;
+    text-transform: uppercase;
+    text-align: center;
+    user-select: none;
+    position: static;
+    margin: 0 auto;
+}
+/* media control panel */
+media-bar{
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(244,67,54,0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 999;
+    align-items: center;
+}
+
+/* common button */
+.media-btn{
+    width: 40px;
+    height: 40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: transparent;
+    border: none;
+    color: #bdbdbd;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform 180ms cubic-bezier(.2,.9,.3,1), box-shadow 180ms ease, color 180ms ease, background-color 180ms ease;
+    will-change: transform;
+    padding: 0;
+}
+
+.media-btn svg{ width:18px; height:18px; fill: currentColor; opacity: .9; }
+
+/* hover / focus */
+.media-btn:hover,
+.media-btn:focus{
+    transform: translateY(-3px) scale(1.12);
+    color: #f44336;
+    background: rgba(244,67,54,0.04);
+    box-shadow: 0 10px 24px rgba(244,67,54,0.12);
+    outline: none;
+}
+
+/* play button emphasized */
+.media-btn.play{
+    width:48px;
+    height: 36px;
+    border-radius:50%;
+    color: #fff;
+    background: linear-gradient(180deg,#b71c1c,#d32f2f);
+    box-shadow: 0 8px 20px rgba(183,28,28,0.28);
+}
+
+.media-btn.play:hover{
+    transform: translateY(-4px) scale(1.16);
+    background: #d32f2f;
+    box-shadow: 0 14px 34px rgba(211,47,47,0.28);
+}
+
+/* smaller devices */
+@media (max-width:520px){
+    .media-bar{ bottom: 12px; gap:8px; padding:6px 8px; }
+    .media-btn{ width:36px; height:36px; }
+    .media-btn.play{ width:44px; height:44px; }
+}
+
+.media-bar{
+    position: fixed;
+    left: 50%;
+    bottom: 120px;           /* підняти панель вище — змініть при потребі */
+    transform: translateX(-50%);
+    display: flex;           /* головне: flex у рядок */
+    flex-direction: row;
+    flex-wrap: nowrap;       /* не переносити в стовпчик */
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(244,67,54,0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* Для дуже вузьких екранів дозволяємо горизонтальний скрол замість переносу */
+@media (max-width:420px){
+    .media-bar{
+        left: 8px;
+        right: 8px;
+        bottom: 20px;        /* на мобільних повертаємо ближче донизу */
+        transform: none;
+        border-radius: 20px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+    }
+    .media-bar::-webkit-scrollbar{ display: none; }
+}

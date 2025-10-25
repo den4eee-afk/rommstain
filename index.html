@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Rommastein Quiz</title>
+    <link rel="stylesheet" href="index.CSS">
+    <style>
+        .container.main {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-start">
+        <h3 class="cointainer_h3">Rommastein Audioplayer</h3>
+        <button class="start-btn rammstein">Rammstein</button>
+        <button class="start-btn metallica">Metallica</button>
+    </div>
+    <h3 class="container_h3"></h3>
+    <div class="container main">
+        <div class="question-container">
+            <div class="question"></div>
+            <img class="question-image" src="">
+        </div>
+        <div class="answers-container">
+            <button class="answer">1</button>
+            <button class="answer">2</button>
+            <button class="answer">3</button>
+            <button class="answer">4</button>
+            <button class="answer">5</button>
+            <button class="answer">6</button>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
+
+    <!-- media control panel -->
+    <div class="media-bar" role="group" aria-label="Media controls">
+        <button type="button" class="media-btn rewind" aria-label="Rewind">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 12L20 5v14l-8.5-7zM3.5 12L12 5v14L3.5 12z"/></svg>
+        </button>
+
+        <button type="button" class="media-btn play" aria-label="Play/Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
+
+        <button type="button" class="media-btn forward" aria-label="Forward">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5v14l8.5-7L2.5 5zM11.5 5v14l8.5-7-8.5-7z"/></svg>
+        </button>
+
+        <button type="button" class="media-btn list" aria-label="Playlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="2"/><rect x="3" y="11" width="14" height="2"/><rect x="3" y="17" width="14" height="2"/></svg>
+        </button>
+
+        <button type="button" class="media-btn repeat" aria-label="Repeat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5a2 2 0 0 0-2 2v6h2V9a0 0 0 0 1 0 0zM17 17H7v-3l-4 4 4 4v-3h12a2 2 0 0 0 2-2v-6h-2v6a0 0 0 0 1 0 0z"/></svg>
+        </button>
+
+        <button type="button" class="media-btn shuffle" aria-label="Shuffle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2l6.6 9L19 5h2v14h-2l-7-9L5 19H3z"/></svg>
+        </button>
+    </div>
+    <!-- end media control panel -->
